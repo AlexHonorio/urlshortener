@@ -3,7 +3,7 @@ import "./App.css";
 import "./index.css";
 import { useState } from "react";
 import UserRegister from "./components/userRegister";
-import { loginUser } from "./services/authService";
+//import { loginUser } from "./services/authService";
 import Login from "./components/userLogin";
 
 function App() {

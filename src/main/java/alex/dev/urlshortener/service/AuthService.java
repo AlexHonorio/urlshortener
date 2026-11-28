@@ -48,6 +48,12 @@ public class AuthService {
 
         }
 
+        sessionAuthenticationStrategy.onAuthentication(
+                authentication,
+                httpRequest,
+                httpResponse
+        );
+
         SecurityContext context = SecurityContextHolder.createEmptyContext();
 
         context.setAuthentication(authentication);
@@ -59,11 +65,6 @@ public class AuthService {
                 .orElseThrow(() -> new IllegalStateException("Authenticated user not found"));
 
 
-        sessionAuthenticationStrategy.onAuthentication(
-                authentication,
-                httpRequest,
-                httpResponse
-        );
 
         return new UserResponse(
                 user.getUserId(),

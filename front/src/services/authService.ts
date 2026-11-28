@@ -99,3 +99,24 @@ export async function loginUser(dados: LoginData): Promise<UserResponse> {
 
     return user;
 }
+
+
+
+export async function searchCurrentUser(): Promise<UserResponse | null> {
+    const response = await fetch(`${API_URL}/auth/me`, {
+        method: "GET",
+        credentials: "include",
+    });
+
+    if (response.status === 401) {
+        return null;
+    }
+
+    if (!response.ok) {
+        throw new Error("Não foi possível verificar a sessão.");
+    }
+
+    const user: UserResponse = await response.json();
+
+    return user;
+}
