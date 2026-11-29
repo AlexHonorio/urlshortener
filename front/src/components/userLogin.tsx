@@ -1,18 +1,20 @@
 
 import { useState } from "react";
-import { loginUser } from "../services/authService";
+import { useAuth } from "../contexts/authContext";
 
 interface LoginProps {
   onVoltar: () => void;
 }
 
 function Login({ onVoltar }: LoginProps) {
+    const { login } = useAuth();
     const [userEmail, setUserEmail] = useState("");
     const [password, setPassword] = useState("");
 
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+
 
     const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -27,14 +29,11 @@ function Login({ onVoltar }: LoginProps) {
     setLoading(true);
 
     try {
-      await loginUser({
+      await login({
         userEmail: userEmail.trim(),
         password,
       });
 
-      // Por enquanto, apenas informamos que o login deu certo.
-      // A próxima etapa será controlar o usuário autenticado na aplicação.
-      alert("Login realizado com sucesso!");
     } catch (error) {
       setError(
         error instanceof Error
@@ -44,7 +43,7 @@ function Login({ onVoltar }: LoginProps) {
     } finally {
       setLoading(false);
     }
-  };
+};
 
 return (
     <div className="min-h-screen bg-[#ccdae0] flex items-center justify-center p-4 relative">

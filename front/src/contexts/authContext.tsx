@@ -1,11 +1,13 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext ,useEffect ,useState, type PropsWithChildren } from "react";
-import type { UserResponse } from "../services/authService";
-import { searchCurrentUser } from "../services/authService";
+import type { LoginData, UserResponse } from "../services/authService";
+import { loginUser, searchCurrentUser } from "../services/authService";
 
 interface AuthContextData {
   user: UserResponse | null;
   isAuthenticated: boolean;
   loading: boolean;
+  login: (data: LoginData) => Promise<UserResponse>;
 }
 
 export const AuthContext = createContext<AuthContextData | undefined>(undefined);
@@ -34,12 +36,21 @@ export function AuthProvider({ children }: PropsWithChildren) {
             verificarSessao();
     },  []);
 
+    
+    async function login(data: LoginData): Promise<UserResponse> {
+        const user = await loginUser(data);
+
+        setUser(user);
+        return user;
+    }
+
     const isAuthenticated = user !== null;
 
     const value: AuthContextData = {
         user,
         isAuthenticated,
-        loading,
+        loading,    
+        login,
     };
 
     return (

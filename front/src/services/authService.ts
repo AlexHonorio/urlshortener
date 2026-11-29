@@ -1,13 +1,13 @@
 
 const API_URL = import.meta.env.VITE_API_URL;
 
-interface RegisterData {
+export interface RegisterData {
     userName: string;
     userEmail: string;
     password: string;
 }
 
-interface LoginData {
+export interface LoginData {
   userEmail: string;
   password: string;
 }
@@ -18,7 +18,7 @@ export interface UserResponse {
   userEmail: string;
 }
 
-interface ApiError {
+export interface ApiError {
     message?: string;
 }
 
