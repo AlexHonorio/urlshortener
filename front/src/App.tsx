@@ -3,10 +3,11 @@ import "./App.css";
 import "./index.css";
 import { useState } from "react";
 import UserRegister from "./components/userRegister";
-//import { loginUser } from "./services/authService";
 import Login from "./components/userLogin";
+import { useAuth } from "./contexts/authContext";
 
 function App() {
+  const { user, loading: authLoading } = useAuth();
   const [mostrarCadastro, setMostrarCadastro] = useState(false);
   const [mostrarLogin, setMostrarLogin] = useState(false);
   const [link, setLink] = useState("");
@@ -153,14 +154,14 @@ function App() {
   return (
     <Login onVoltar={() => setMostrarLogin(false)} />
   );
-}
+  }
   
   
 
   return (
 
     <div className="h-screen bg-[#ccdae0] flex flex-col items-center" >
-
+      
       <div className="
         min-h-24
         w-full
@@ -179,32 +180,28 @@ function App() {
 
         <div className="flex gap-1">
 
-          <button
-            onClick={() => setMostrarLogin(true)}
-            className="bg-[#1C2B3E]
-            text-white
-            px-4
-            py-2
-            rounded-md
-            hover:bg-[#3C678E]
-            transition-colors"
-          >
-            Entrar
-          </button>
+          <div className="flex items-center gap-3">
+            {authLoading ? (
+              <span className="text-sm">
+                Verificando sessão...
+              </span>) : user ? (
+              <span className="text-sm font-medium">
+                Olá, {user.userName}
+              </span>
+            ) : (
+              <>
+                <button onClick={() => setMostrarLogin(true)}>
+                  Entrar
+                </button>
 
-          <button
-            onClick={() => setMostrarCadastro(true)}
-            className="
-            bg-[#1C2B3E]
-            px-4
-            py-2
-            rounded-md
-            cursor-pointer
-            hover:bg-[#243e5c]
-            transition-colors"
-          >
-            Criar conta
-          </button>
+                <button onClick={() => setMostrarCadastro(true)}>
+                  Criar conta
+                </button>
+              </>
+            )}
+          </div>
+
+  
 
 
 
