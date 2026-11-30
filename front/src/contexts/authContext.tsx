@@ -19,22 +19,27 @@ export function AuthProvider({ children }: PropsWithChildren) {
     useEffect(() => {
         async function verificarSessao() {
             try {
-
                 const usuario = await searchCurrentUser();
                 setUser(usuario);
-
             } catch (error) {
-
-                console.error("Erro ao verificar sessão:", error);
+                // A sessão não pôde ser confirmada.
                 setUser(null);
 
+                if (error instanceof Error) {
+                    console.error(
+                        "Falha ao verificar a sessão:",
+                        error.message
+                    );
+                } else {
+                    console.error("Falha inesperada ao verificar a sessão.");
+                }
             } finally {
                 setLoading(false);
             }
         }
 
-            verificarSessao();
-    },  []);
+        verificarSessao();
+    }, []);
 
     
     async function login(data: LoginData): Promise<UserResponse> {

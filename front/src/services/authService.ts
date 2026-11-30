@@ -108,12 +108,17 @@ export async function searchCurrentUser(): Promise<UserResponse | null> {
         credentials: "include",
     });
 
+    // Não existe sessão autenticada.
+    // Isso é uma situação normal, não um erro.
     if (response.status === 401) {
         return null;
     }
 
+    // Algum outro erro HTTP aconteceu.
     if (!response.ok) {
-        throw new Error("Não foi possível verificar a sessão.");
+        throw new Error(
+            `Não foi possível verificar a sessão. Status: ${response.status}`
+        );
     }
 
     const user: UserResponse = await response.json();
