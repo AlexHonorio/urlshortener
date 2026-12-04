@@ -174,13 +174,19 @@ function App() {
         "
       >
 
-        <h1 className="font-fira-sans text-3xl md:text-5xl">
-          Encurtador de Links
-        </h1>
+        <div className="flex gap-2 pl-4">
+          <img src="/public/Logo.png" alt="Logo" className="h-12 w-12" />
 
-        <div className="flex gap-1">
+          <h1 className="font-fira-sans text-3xl md:text-5xl">
+            Encurtador de Links
+          </h1>
 
-          <div className="flex items-center gap-3">
+        </div>
+        
+
+        <div className="flex gap-1 pr-4">
+
+          <div className="flex items-center gap-1">
             {authLoading ? (
               <span className="text-sm">
                 Verificando sessão...
@@ -190,12 +196,22 @@ function App() {
               </span>
             ) : (
               <>
-                <button onClick={() => setMostrarLogin(true)}>
+                <button onClick={() => setMostrarLogin(true)}
+                  className="bg-[#1C2B3E]
+                  p-2
+                  rounded-md
+                  cursor-pointer"
+                >
                   Entrar
                 </button>
 
-                <button onClick={() => setMostrarCadastro(true)}>
-                  Criar conta
+                <button onClick={() => setMostrarCadastro(true)}
+                  className="bg-[#1C2B3E]
+                  p-2
+                  rounded-md
+                  cursor-pointer"
+                >
+                  Cadastrar
                 </button>
               </>
             )}
@@ -206,9 +222,6 @@ function App() {
 
 
         </div>
-
-
-        
 
         
 
