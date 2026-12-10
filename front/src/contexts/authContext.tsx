@@ -1,13 +1,14 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext ,useEffect ,useState, type PropsWithChildren } from "react";
 import type { LoginData, UserResponse } from "../services/authService";
-import { loginUser, searchCurrentUser } from "../services/authService";
+import { loginUser, logoutUser, searchCurrentUser } from "../services/authService";
 
 interface AuthContextData {
   user: UserResponse | null;
   isAuthenticated: boolean;
   loading: boolean;
   login: (data: LoginData) => Promise<UserResponse>;
+  logout: () => Promise<void>;
 }
 
 export const AuthContext = createContext<AuthContextData | undefined>(undefined);
@@ -49,6 +50,11 @@ export function AuthProvider({ children }: PropsWithChildren) {
         return user;
     }
 
+    async function logout(): Promise<void> {
+        await logoutUser();
+        setUser(null);
+    }
+
     const isAuthenticated = user !== null;
 
     const value: AuthContextData = {
@@ -56,6 +62,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
         isAuthenticated,
         loading,    
         login,
+        logout,
     };
 
     return (
@@ -63,6 +70,8 @@ export function AuthProvider({ children }: PropsWithChildren) {
         {children}
         </AuthContext.Provider>
     );
+
+
 }
 
 

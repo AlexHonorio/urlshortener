@@ -125,3 +125,24 @@ export async function searchCurrentUser(): Promise<UserResponse | null> {
 
     return user;
 }
+
+export async function logoutUser(): Promise<void> {
+    const csrfToken = await obterNovoCsrfToken();
+
+    const response = await fetch(`${API_URL}/auth/logout`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+            "X-XSRF-TOKEN": csrfToken,
+        },
+    });
+
+    if (!response.ok) {
+        const errorData: ApiError = await response.json().catch(() => ({}));
+
+        throw new Error(
+            errorData.message || "Não foi possível encerrar a sessão."
+        )
+    }
+
+}

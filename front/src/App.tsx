@@ -5,6 +5,7 @@ import { useState } from "react";
 import UserRegister from "./components/userRegister";
 import Login from "./components/userLogin";
 import { useAuth } from "./contexts/authContext";
+import UserProfile from "./pages/UserProfile";
 
 function App() {
   const { user, loading: authLoading } = useAuth();
@@ -15,6 +16,9 @@ function App() {
   const [copied, setCopied] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [mostrarPerfil, setMostrarPerfil] = useState(false);
+
+  
   
 
   const colarLink = async () => {
@@ -155,6 +159,12 @@ function App() {
     <Login onVoltar={() => setMostrarLogin(false)} />
   );
   }
+
+  if (mostrarPerfil) {
+  return (
+    <UserProfile onVoltar={() => setMostrarPerfil(false)} />
+  );
+  }
   
   
 
@@ -191,9 +201,10 @@ function App() {
               <span className="text-sm">
                 Verificando sessão...
               </span>) : user ? (
-              <span className="text-sm font-medium">
-                Olá, {user.userName}
-              </span>
+                <button onClick={() => setMostrarPerfil(true)}
+                >
+                  Meu perfil
+                </button>
             ) : (
               <>
                 <button onClick={() => setMostrarLogin(true)}
