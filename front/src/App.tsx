@@ -18,8 +18,8 @@ function App() {
   const [error, setError] = useState("");
   const [mostrarPerfil, setMostrarPerfil] = useState(false);
 
-  
-  
+
+
 
   const colarLink = async () => {
     try{
@@ -160,11 +160,13 @@ function App() {
   );
   }
 
-  if (mostrarPerfil) {
+  if (mostrarPerfil && user && !authLoading) {
   return (
     <UserProfile onVoltar={() => setMostrarPerfil(false)} />
   );
   }
+
+  
   
   
 

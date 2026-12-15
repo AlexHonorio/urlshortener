@@ -43,7 +43,7 @@ function UserProfile({onVoltar}: userProfileProps) {
     return (
         <div className="min-h-screen bg-[#ccdae0] flex flex-col items-center">
 
-            <header className="w-full h-min-24 px-6 bg-[#3C678E] text-white flex items-center justify-between">
+            <header className="w-full h-24 px-6 bg-[#3C678E] text-white flex items-center justify-between">
 
                 <h1 className="font-fira-sans text-3xl md:text-5xl">
                     Meu perfil
@@ -135,7 +135,7 @@ function UserProfile({onVoltar}: userProfileProps) {
                         py-3
                         px-4
                         rounded-lg
-                        transitional-colors"
+                        transition-colors"
                     >
                         Sair
                     </button>
