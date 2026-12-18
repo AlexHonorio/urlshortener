@@ -1,12 +1,12 @@
+import { ChevronLeft } from "lucide-react";
 import {useAuth} from "../contexts/authContext";
+import { useNavigate } from "react-router";
 
 
 
-interface userProfileProps {
-    onVoltar: () => void;
-}
 
-function UserProfile({onVoltar}: userProfileProps) {
+function UserProfile() {
+    const navigate = useNavigate();
     const {user,logout} = useAuth();
 
     if(!user){
@@ -17,7 +17,7 @@ function UserProfile({onVoltar}: userProfileProps) {
                 </h2>
 
                 <button 
-                    onClick={onVoltar}
+                    onClick={() => navigate("/")}
                     className="mt-4 px-4 py-2 rounded-md bg-[#3C678E] text-white hover:bg-[#1C2B3E]"
                 >
                     Voltar
@@ -43,24 +43,24 @@ function UserProfile({onVoltar}: userProfileProps) {
     return (
         <div className="min-h-screen bg-[#ccdae0] flex flex-col items-center">
 
-            <header className="w-full h-24 px-6 bg-[#3C678E] text-white flex items-center justify-between">
+            <header className="w-full h-24 px-20 bg-[#3C678E] text-white flex items-center">
 
-                <h1 className="font-fira-sans text-3xl md:text-5xl">
+                <button 
+                    onClick={() => navigate("/")}
+                    className="flex justify-center items-center w-12 h-12 rounded-xl bg-[#1C2B3E] hover:bg-[#294563] transition-colors"
+                >
+                    <ChevronLeft className="w-12"/>
+                </button>
+
+                <h1 className="pl-3 font-fira-sans text-3xl md:text-5xl">
                     Meu perfil
                 </h1>
 
-                <button 
-                    onClick={onVoltar}
-                    className="px-4 py-2 rounded-md bg-[#1C2B3E] hover:bg-[#294563] transition-colors"
-                >
-                    Voltar
-                </button>
-
             </header>
 
-            <main className="w-full max-w-2xl px-4 py-12">
+            <main className="w-full flex justify-center px-4 py-16">
 
-                <section className="bg-white rounded-xl shadow-md p-8">
+                <section className="w-full max-w-2xl bg-white rounded-xl shadow-lg p-8">
 
                     <div className="flex flex-col items-center mb-8">
 

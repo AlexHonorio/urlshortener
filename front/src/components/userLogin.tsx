@@ -1,12 +1,12 @@
 
 import { useState } from "react";
 import { useAuth } from "../contexts/authContext";
+import { useNavigate } from "react-router";
+import { ChevronLeft } from "lucide-react";
 
-interface LoginProps {
-  onVoltar: () => void;
-}
 
-function Login({ onVoltar }: LoginProps) {
+function Login() {
+    const navigate = useNavigate();
     const { login } = useAuth();
     const [userEmail, setUserEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -14,6 +14,7 @@ function Login({ onVoltar }: LoginProps) {
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+    
 
 
     const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -46,156 +47,158 @@ function Login({ onVoltar }: LoginProps) {
 };
 
 return (
-    <div className="min-h-screen bg-[#ccdae0] flex items-center justify-center p-4 relative">
+    <div className="min-h-screen bg-[#ccdae0] flex flex-col items-center">
 
-        <button
-            type="button"
-            onClick={onVoltar}
-            className="
-            absolute
-            top-4
-            left-4
-            bg-[#1C2B3E]
-            text-white
-            px-4
-            py-2
-            rounded-md
-            hover:bg-[#3C678E]
-            transition-colors
-            "
-        >
-            ← Voltar
-        </button>
+        <header className="w-full h-24 px-20 bg-[#3C678E] text-white flex items-center">
 
-        <div className="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
+            <button 
+                onClick={() => navigate("/")}
+                className="flex justify-center items-center w-12 h-12 rounded-xl bg-[#1C2B3E] hover:bg-[#294563] transition-colors"
+            >
+                <ChevronLeft />
+            </button>
 
-            <h1 className="text-3xl font-bold text-[#1C2B3E] text-center mb-2">
-            Entrar
+            <h1 className="pl-3 font-fira-sans text-3xl md:text-5xl">
+                Login
             </h1>
 
-            <p className="text-center text-gray-600 mb-6">
-            Acesse sua conta
-            </p>
+        </header>
 
-            <form onSubmit={handleLogin} className="flex flex-col gap-4">
+        
 
-                <div>
-                    <label
-                    htmlFor="userEmail"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                    >
-                    E-mail
-                    </label>
+        <main className="w-full flex justify-center px-4 py-16">
 
-                    <input
-                    id="userEmail"
-                    type="email"
-                    value={userEmail}
-                    onChange={(e) => {
-                        setUserEmail(e.target.value);
-                        setError("");
-                    }}
-                    maxLength={254}
-                    required
-                    autoComplete="email"
-                    disabled={loading}
-                    placeholder="seu@email.com"
-                    className="
-                        w-full
-                        border
-                        border-gray-300
-                        rounded-lg
-                        p-3
-                        focus:outline-none
-                        focus:ring-2
-                        focus:ring-[#3C678E]
-                    "
-                    />
-                </div>
+            <div className="w-full max-w-2xl bg-white rounded-xl shadow-lg p-8">
+            
 
-                <div>
-                    <label
-                    htmlFor="password"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                    >
-                    Senha
-                    </label>
+                <h1 className="text-3xl font-bold text-[#1C2B3E] text-center mb-2">
+                Entrar
+                </h1>
 
-                    <div className="relative">
-                    <input
-                        id="password"
-                        type={mostrarSenha ? "text" : "password"}
-                        value={password}
+                <p className="text-center text-gray-600 mb-6">
+                Acesse sua conta
+                </p>
+
+                <form onSubmit={handleLogin} className="flex flex-col gap-4">
+
+                    <div>
+                        <label
+                        htmlFor="userEmail"
+                        className="block text-sm font-medium text-gray-700 mb-1"
+                        >
+                        E-mail
+                        </label>
+
+                        <input
+                        id="userEmail"
+                        type="email"
+                        value={userEmail}
                         onChange={(e) => {
-                        setPassword(e.target.value);
-                        setError("");
+                            setUserEmail(e.target.value);
+                            setError("");
                         }}
+                        maxLength={254}
                         required
-                        autoComplete="current-password"
+                        autoComplete="email"
                         disabled={loading}
-                        placeholder="Sua senha"
+                        placeholder="seu@email.com"
                         className="
-                        w-full
-                        border
-                        border-gray-300
-                        rounded-lg
-                        p-3
-                        pr-20
-                        focus:outline-none
-                        focus:ring-2
-                        focus:ring-[#3C678E]
+                            w-full
+                            border
+                            border-gray-300
+                            rounded-lg
+                            p-3
+                            focus:outline-none
+                            focus:ring-2
+                            focus:ring-[#3C678E]
                         "
-                    />
+                        />
+                    </div>
+
+                    <div>
+                        <label
+                        htmlFor="password"
+                        className="block text-sm font-medium text-gray-700 mb-1"
+                        >
+                        Senha
+                        </label>
+
+                        <div className="relative">
+                        <input
+                            id="password"
+                            type={mostrarSenha ? "text" : "password"}
+                            value={password}
+                            onChange={(e) => {
+                            setPassword(e.target.value);
+                            setError("");
+                            }}
+                            required
+                            autoComplete="current-password"
+                            disabled={loading}
+                            placeholder="Sua senha"
+                            className="
+                            w-full
+                            border
+                            border-gray-300
+                            rounded-lg
+                            p-3
+                            pr-20
+                            focus:outline-none
+                            focus:ring-2
+                            focus:ring-[#3C678E]
+                            "
+                        />
+
+                        <button
+                            type="button"
+                            onClick={() => setMostrarSenha((atual) => !atual)}
+                            disabled={loading}
+                            className="
+                            absolute
+                            right-3
+                            top-1/2
+                            -translate-y-1/2
+                            text-sm
+                            text-[#3C678E]
+                            hover:text-[#1C2B3E]
+                            "
+                        >
+                            {mostrarSenha ? "Ocultar" : "Mostrar"}
+                        </button>
+                        </div>
+                    </div>
+
+                    {error && (
+                        <p
+                        className="text-red-600 text-sm text-center"
+                        role="alert"
+                        >
+                        {error}
+                        </p>
+                    )}
 
                     <button
-                        type="button"
-                        onClick={() => setMostrarSenha((atual) => !atual)}
+                        type="submit"
                         disabled={loading}
                         className="
-                        absolute
-                        right-3
-                        top-1/2
-                        -translate-y-1/2
-                        text-sm
-                        text-[#3C678E]
-                        hover:text-[#1C2B3E]
+                        w-full
+                        bg-[#1C2B3E]
+                        text-white
+                        p-3
+                        rounded-lg
+                        font-semibold
+                        hover:bg-[#3C678E]
+                        transition-colors
+                        disabled:opacity-50
+                        disabled:cursor-not-allowed
                         "
                     >
-                        {mostrarSenha ? "Ocultar" : "Mostrar"}
+                        {loading ? "Entrando..." : "Entrar"}
                     </button>
-                    </div>
-                </div>
 
-                {error && (
-                    <p
-                    className="text-red-600 text-sm text-center"
-                    role="alert"
-                    >
-                    {error}
-                    </p>
-                )}
-
-                <button
-                    type="submit"
-                    disabled={loading}
-                    className="
-                    w-full
-                    bg-[#1C2B3E]
-                    text-white
-                    p-3
-                    rounded-lg
-                    font-semibold
-                    hover:bg-[#3C678E]
-                    transition-colors
-                    disabled:opacity-50
-                    disabled:cursor-not-allowed
-                    "
-                >
-                    {loading ? "Entrando..." : "Entrar"}
-                </button>
-
-            </form>
-        </div>
+                </form>
+            </div>    
+        </main>
     </div>
 );
 }

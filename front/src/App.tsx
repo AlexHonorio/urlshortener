@@ -2,21 +2,18 @@ import "tailwindcss";
 import "./App.css";
 import "./index.css";
 import { useState } from "react";
-import UserRegister from "./components/userRegister";
-import Login from "./components/userLogin";
 import { useAuth } from "./contexts/authContext";
-import UserProfile from "./pages/UserProfile";
+import { useNavigate } from "react-router";
+import { CircleUser } from 'lucide-react';
 
 function App() {
+  const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
-  const [mostrarCadastro, setMostrarCadastro] = useState(false);
-  const [mostrarLogin, setMostrarLogin] = useState(false);
   const [link, setLink] = useState("");
   const [shortLink, setShortLink] = useState("");
   const [copied, setCopied] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [mostrarPerfil, setMostrarPerfil] = useState(false);
 
 
 
@@ -125,48 +122,6 @@ function App() {
   };
 
 
-
-  if (mostrarCadastro) {
-    return (
-      <div className="min-h-screen bg-[#ccdae0] flex flex-col relative">
-        
-        <button
-          onClick={() => setMostrarCadastro(false)}
-          className="
-          absolute
-          top-4
-          left-4
-          z-10
-          bg-[#1C2B3E] 
-          text-white
-          px-4
-          py-2
-          rounded-md
-          hover:bg-[#3C678E]
-          transition-colors"
-        >
-          ← Voltar
-        </button>
-        
-
-        <UserRegister />
-      </div>
-    );
-  }
-
-  if (mostrarLogin) {
-  return (
-    <Login onVoltar={() => setMostrarLogin(false)} />
-  );
-  }
-
-  if (mostrarPerfil && user && !authLoading) {
-  return (
-    <UserProfile onVoltar={() => setMostrarPerfil(false)} />
-  );
-  }
-
-  
   
   
 
@@ -174,22 +129,12 @@ function App() {
 
     <div className="h-screen bg-[#ccdae0] flex flex-col items-center" >
       
-      <div className="
-        min-h-24
-        w-full
-        px-6
-        bg-[#3C678E]
-        text-white
-        flex
-        items-center
-        justify-between
-        "
-      >
+      <header className="w-full h-24 px-20 bg-[#3C678E] text-white flex items-center justify-between">
 
-        <div className="flex gap-2 pl-4">
-          <img src="/public/Logo.png" alt="Logo" className="h-12 w-12" />
+        <div className="flex">
+          <img src="/public/Logo_4.png" alt="Logo" className="h-12 w-12" />
 
-          <h1 className="font-fira-sans text-3xl md:text-5xl">
+          <h1 className="pl-3 font-fira-sans text-3xl md:text-5xl">
             Encurtador de Links
           </h1>
 
@@ -203,13 +148,15 @@ function App() {
               <span className="text-sm">
                 Verificando sessão...
               </span>) : user ? (
-                <button onClick={() => setMostrarPerfil(true)}
+
+                <button onClick={() => navigate("/profile")}
                 >
-                  Meu perfil
+                  <CircleUser className="w-12 h-12 text-white" />
                 </button>
             ) : (
               <>
-                <button onClick={() => setMostrarLogin(true)}
+
+                <button onClick={() => navigate("/login")}
                   className="bg-[#1C2B3E]
                   p-2
                   rounded-md
@@ -218,7 +165,7 @@ function App() {
                   Entrar
                 </button>
 
-                <button onClick={() => setMostrarCadastro(true)}
+                <button onClick={() => navigate("/register")}
                   className="bg-[#1C2B3E]
                   p-2
                   rounded-md
@@ -226,19 +173,17 @@ function App() {
                 >
                   Cadastrar
                 </button>
+
               </>
             )}
           </div>
-
-  
-
 
 
         </div>
 
         
 
-      </div>
+      </header>
 
     
       <div className="flex justify-center gap-1 pt-36">
